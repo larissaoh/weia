@@ -87,7 +87,7 @@
 
   body.page-public .eyebrow{margin:0 0 16px;color:var(--ink-2);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 
-  body.page-public .word-pill{display:inline-flex;align-items:flex-start;overflow:hidden;white-space:nowrap;vertical-align:middle;transition:width .45s cubic-bezier(.65,0,.35,1)}
+  body.page-public .word-pill{display:inline-flex;align-items:flex-start;overflow:hidden;white-space:nowrap;vertical-align:middle}
   body.page-public .word-pill-track{display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.65,0,.35,1)}
   body.page-public .word-pill-inner{display:inline-flex;align-items:center;gap:6px;padding:4px 16px 4px 8px}
   body.page-public .word-pill-icon{width:40px;height:40px;object-fit:contain;flex:none}

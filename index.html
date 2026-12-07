@@ -64,7 +64,7 @@
 </a>  
 <p class="eyebrow">Hospitality expertise. Product design thinking.</p>
 <h1 id="hero-title">A clearer listing for<br/><span class="hero-highlight">independent hosts</span>.<br/>A stronger case for booking.</h1>
-<p class="hero-copy"><span class="sr-only">See what may be weakening your Airbnb or short-term rental listing, and what to improve first.</span><span aria-hidden="true">See what may be weakening your <span class="word-pill" id="heroWordPill"><span class="word-pill-track"><span class="word-pill-inner"><img alt="" class="word-pill-icon" src="asset/airbnb.png"/><span class="word-pill-text">Airbnb</span></span><span class="word-pill-inner"><img alt="" class="word-pill-icon" src="asset/rental.png"/><span class="word-pill-text">Short-term rental</span></span></span></span><br>and what to improve first.</span></p>
+<p class="hero-copy"><span class="sr-only">See what may be weakening your Airbnb or short-term rental listing, and what to improve first.</span><span aria-hidden="true">See what may be weakening your <span class="word-pill" id="heroWordPill"><span class="word-pill-track"><span class="word-pill-inner"><img alt="" class="word-pill-icon" src="asset/airbnb.png"/><span class="word-pill-text">Airbnb</span></span><span class="word-pill-inner"><img alt="" class="word-pill-icon" src="asset/rental.png"/><span class="word-pill-text">STR</span></span></span></span><br>and what to improve first.</span></p>
 <div class="hero-actions">
 <a class="button button-primary" data-open-tier="Free Analysis" href="#pricing">Get my free analysis</a>
 <!-- <a class="button button-outline" href="#how">See how it works</a> -->
@@ -241,7 +241,7 @@
 <article class="price-card price-card-featured" data-tier-card="paid">
 <!--<span class="price-badge">Most popular</span>-->
 <h3>Expert Review</h3>
-<div class="price-amount">$200<span class="price-unit">for one property</span></div>
+<div class="price-amount">$200<span class="price-unit">per property</span></div>
 <p class="price-desc">A complete professional review of your public listing, with prioritized recommendations and examples of a stronger direction.</p>
 <ul class="price-list">
 <li>Annotated, prioritized findings</li>
@@ -355,40 +355,27 @@
   var slideBottom = track.children[1];
   var items = [
     {label:'Airbnb', icon:'asset/airbnb.png'},
-    {label:'Short-term rental', icon:'asset/rental.png'}
+    {label:'STR', icon:'asset/rental.png'}
   ];
 
   function markup(item){
     return '<img alt="" class="word-pill-icon" src="' + item.icon + '"><span class="word-pill-text">' + item.label + '</span>';
   }
-  function measure(html){
-    var probe = document.createElement('span');
-    probe.className = 'word-pill-inner word-pill-probe';
-    probe.innerHTML = html;
-    probe.style.position = 'absolute';
-    probe.style.visibility = 'hidden';
-    probe.style.whiteSpace = 'nowrap';
-    probe.style.left = '-9999px';
-    probe.style.top = '-9999px';
-    pill.parentNode.appendChild(probe);
-    var width = probe.getBoundingClientRect().width;
-    pill.parentNode.removeChild(probe);
-    return width;
-  }
 
+  // the pill's width is intrinsic (sized to the wider of the two words by
+  // the track's column-flex layout) and never animates — only the vertical
+  // slide moves, so the sentence around it never reflows mid-transition
   var index = 0;
   slideTop.innerHTML = markup(items[index]);
   slideBottom.innerHTML = markup(items[(index + 1) % items.length]);
   var rowHeight = slideTop.getBoundingClientRect().height;
   pill.style.height = rowHeight + 'px';
-  pill.style.width = measure(slideTop.innerHTML) + 'px';
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduceMotion) return;
 
   setInterval(function(){
     index = (index + 1) % items.length;
-    pill.style.width = measure(markup(items[index])) + 'px';
     track.style.transform = 'translateY(-' + rowHeight + 'px)';
     setTimeout(function(){
       track.style.transition = 'none';
