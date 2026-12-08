@@ -89,7 +89,7 @@
 
   body.page-public .word-pill{display:inline-flex;align-items:flex-start;overflow:hidden;white-space:nowrap;vertical-align:middle}
   body.page-public .word-pill-track{display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.65,0,.35,1)}
-  body.page-public .word-pill-inner{display:inline-flex;align-items:center;gap:6px;padding:4px 16px 4px 8px}
+  body.page-public .word-pill-inner{display:inline-flex;align-items:center;gap:6px;padding:4px 8px}
   body.page-public .word-pill-icon{width:40px;height:40px;object-fit:contain;flex:none}
   body.page-public .word-pill-text{color:var(--ink-2);font-weight:500;font-size:17px}
 
@@ -104,12 +104,12 @@
   }
   body.page-public .hero > *{position:relative;z-index:1}
   body.page-public .hero{padding:96px 28px;text-align:center}
-  body.page-public .hero-content{max-width:800px;margin:0 auto}
+  body.page-public .hero-content{max-width:960px;margin:0 auto}
   body.page-public h1, body.page-public h2, body.page-public h3, body.page-public p{overflow-wrap:break-word}
   body.page-public h1, body.page-public h2, body.page-public h3{font-family:"Mona Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   body.page-public h1{margin:16px 0 0;font-size:clamp(32px,4.6vw,54px);font-weight:800;line-height:1.14;letter-spacing:-.035em;color:var(--ink)}
   body.page-public .hero-highlight{color:var(--brand)}
-  body.page-public .hero-copy{max-width:600px;margin:24px auto 0;color:var(--muted);font-size:19px;line-height:1.68;letter-spacing:-.012em}
+  body.page-public .hero-copy{margin:24px auto 0;color:var(--muted);font-size:19px;line-height:1.68;letter-spacing:-.012em;white-space:nowrap}
   body.page-public .hero-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;margin-top:36px}
   body.page-public .hero-actions .button{min-height:48px;padding:0 20px;font-size:14.5px}
   body.page-public .hero-trust{margin:16px 0 0;color:var(--muted-2);font-size:13.5px;font-weight:500}
@@ -189,7 +189,7 @@
     body.page-public .button{min-height:44px}
     body.page-public .hero{padding:48px 20px 40px}
     body.page-public h1{font-size:36px}
-    body.page-public .hero-copy{font-size:17px}
+    body.page-public .hero-copy{font-size:17px;white-space:normal}
     body.page-public .hero-actions{display:grid;grid-template-columns:1fr}
     body.page-public .hero-actions .button:not(.button-plain){width:100%}
     body.page-public .section{padding:64px 20px 76px}
